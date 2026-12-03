@@ -3,16 +3,13 @@ use std::collections::HashMap;
 #[allow(unused_imports)]
 use crate::common::*;
 
-fn parse(input: &str) -> Vec<i32> {
-    get_input_lines(input)
-        .iter()
-        .map(|v| v.parse::<i32>().unwrap())
-        .collect()
+pub fn parse(input: &str) -> Vec<i32> {
+    input.lines().map(|v| v.parse::<i32>().unwrap()).collect()
 }
 
-pub fn part1(input: &str) -> String {
+pub fn part1(input: Vec<i32>) -> i32 {
     let mut counts: HashMap<i32, i32> = HashMap::new();
-    parse(input)
+    input
         .iter()
         .for_each(|v| *counts.entry(*v).or_insert(0) += 1);
 
@@ -33,12 +30,12 @@ pub fn part1(input: &str) -> String {
         }
     });
 
-    (one.0 * two.0 * three.0).to_string()
+    one.0 * two.0 * three.0
 }
 
-pub fn part2(input: &str) -> String {
+pub fn part2(input: Vec<i32>) -> i32 {
     let mut counts: HashMap<i32, i32> = HashMap::new();
-    parse(input)
+    input
         .iter()
         .for_each(|v| *counts.entry(*v).or_insert(0) += 1);
 
@@ -59,22 +56,26 @@ pub fn part2(input: &str) -> String {
         }
     });
 
-    (one.0 * two.0 * three.0).to_string()
+    one.0 * two.0 * three.0
 }
 
 #[cfg(test)]
 mod tests {
+    use std::fs::read_to_string;
+
     use super::*;
 
     const EXAMPLE: &str = "inputs/day01/example.txt";
 
     #[test]
     fn part1_example() {
-        assert_eq!(part1(EXAMPLE), "186276");
+        let input = read_to_string(EXAMPLE).unwrap();
+        assert_eq!(part1(parse(input.as_str())), 186276);
     }
 
     #[test]
     fn part2_example() {
-        assert_eq!(part2(EXAMPLE), "193050");
+        let input = read_to_string(EXAMPLE).unwrap();
+        assert_eq!(part2(parse(input.as_str())), 193050);
     }
 }
