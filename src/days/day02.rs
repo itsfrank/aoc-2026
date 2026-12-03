@@ -27,7 +27,7 @@ fn char_to_num(c: char) -> i32 {
     }
 }
 
-fn num_to_char(n: i32) -> char {
+fn _num_to_char(n: i32) -> char {
     match n {
         0 => 'r',
         1 => 'o',
@@ -96,8 +96,6 @@ pub fn part2(input: String) -> i32 {
 
 #[cfg(test)]
 mod tests {
-    use std::fs::read_to_string;
-
     use super::*;
 
     #[test]
@@ -129,8 +127,6 @@ mod tests {
             ("roygbvroygbvroygbv", 103),
         ];
         for (wp, val) in EXAMPLES {
-            let mut sorted : Vec<char> = wp.chars().collect(); 
-            sorted.sort_unstable();
             assert_eq!(part2(parse(wp)), val, "{}", wp);
         }
     }
