@@ -3,6 +3,7 @@ use std::fs::read_to_string;
 pub mod day01;
 pub mod day02;
 pub mod day03;
+pub mod day04;
 
 pub type Part = fn(&str) -> String;
 
@@ -25,4 +26,4 @@ macro_rules! day {
 }
 
 /// Index 0 = day 1.
-pub const DAYS: &[(Part, Part)] = &[day!(day01), day!(day02), day!(day03)];
+pub const DAYS: &[(Part, Part)] = &[day!(day01), day!(day02), day!(day03), day!(day04)];
